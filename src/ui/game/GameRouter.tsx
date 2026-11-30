@@ -14,6 +14,7 @@ const VIEWS: Record<GameId, LazyExoticComponent<ComponentType>> = {
     import('@/games/secret-hitler/ui/GameView').then((m) => ({ default: m.SecretHitlerGameView })),
   ),
   avalon: lazy(() => import('@/games/avalon/ui/GameView').then((m) => ({ default: m.AvalonGameView }))),
+  botc: lazy(() => import('@/games/botc/ui/GameView').then((m) => ({ default: m.BotcGameView }))),
   coup: lazy(() => import('@/games/coup/ui/GameView').then((m) => ({ default: m.CoupGameView }))),
   codenames: lazy(() => import('@/games/codenames/ui/GameView').then((m) => ({ default: m.CodenamesGameView }))),
   'cross-clues': lazy(() =>
