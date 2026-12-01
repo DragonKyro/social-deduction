@@ -12,6 +12,7 @@ export type GameId =
   | 'onuw'
   | 'secret-hitler'
   | 'avalon'
+  | 'botc'
   | 'coup'
   | 'codenames'
   | 'cross-clues'

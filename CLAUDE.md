@@ -4,7 +4,7 @@ Context for Claude working in this repo.
 
 ## What this is
 
-A multi-game social-deduction app: **One Night Ultimate Werewolf**, **Secret Hitler**, **Avalon**, **Coup**, **Codenames**, **Cross Clues**, **Love Letter**, **Skull**, **Liar's Dice**, **Liar's Poker**, and **Cockroach Poker**, hosted on GitHub Pages. Online multiplayer runs over Firebase Realtime Database (shared project `github-games-e7c7d`, data under `/social-deduction`); AI seats supported in solo and online. No server code — the host's browser is the authority.
+A multi-game social-deduction app: **One Night Ultimate Werewolf**, **Secret Hitler**, **Avalon**, **Blood on the Clocktower**, **Coup**, **Codenames**, **Cross Clues**, **Love Letter**, **Skull**, **Liar's Dice**, **Liar's Poker**, and **Cockroach Poker**, hosted on GitHub Pages. Online multiplayer runs over Firebase Realtime Database (shared project `github-games-e7c7d`, data under `/social-deduction`); AI seats supported in solo and online. No server code — the host's browser is the authority.
 
 The Catan project one directory up (`../catan/`) is the inspirational reference for the engine / store / net layering. Read its CLAUDE.md for the patterns we're echoing — they're proven against 6 expansions there. **One critical difference: this app is host-authoritative with redacted per-peer views, not full-state replication.** Catan can replicate the full state because Catan has no hidden information beyond dev cards (and even those leak from action logs); social deduction breaks if every peer holds every role. See the "Hidden info model" section below.
 
@@ -66,6 +66,7 @@ See each game's README:
 - `src/games/onuw/README.md` — One Night Ultimate Werewolf
 - `src/games/secret-hitler/README.md` — Secret Hitler
 - `src/games/avalon/README.md` — Avalon
+- `src/games/botc/README.md` — Blood on the Clocktower (Trouble Brewing)
 - `src/games/coup/README.md` — Coup
 - `src/games/codenames/README.md` — Codenames (party word-association, 2-team)
 - `src/games/cross-clues/README.md` — Cross Clues (cooperative word game)

@@ -17,6 +17,7 @@ const SETUPS: Record<GameId, LazyExoticComponent<ComponentType<SetupProps>>> = {
     import('@/games/secret-hitler/ui/SecretHitlerSetup').then((m) => ({ default: m.SecretHitlerSetup })),
   ),
   avalon: lazy(() => import('@/games/avalon/ui/AvalonSetup').then((m) => ({ default: m.AvalonSetup }))),
+  botc: lazy(() => import('@/games/botc/ui/BotcSetup').then((m) => ({ default: m.BotcSetup }))),
   coup: lazy(() => import('@/games/coup/ui/CoupSetup').then((m) => ({ default: m.CoupSetup }))),
   codenames: lazy(() => import('@/games/codenames/ui/CodenamesSetup').then((m) => ({ default: m.CodenamesSetup }))),
   'cross-clues': lazy(() =>
@@ -39,6 +40,7 @@ const BLURBS: Record<GameId, string> = {
   onuw: 'One night. Roles swap in the dark. Find a werewolf by dawn.',
   'secret-hitler': 'Pass policies, read the room, stop the secret dictator.',
   avalon: 'Loyal knights, hidden traitors, and a wizard who mustn’t be found.',
+  botc: 'Trouble Brewing in Ravenswood Bluff. Hunt the Imp, even from beyond the grave.',
   coup: 'Bluff your way to power. Claim any role — if no one calls you on it.',
   codenames: 'Two spymasters, one-word clues, and an assassin in the grid.',
   'cross-clues': 'Co-op word grid. One clue, two words, no talking.',
@@ -53,6 +55,7 @@ const ORDER: GameId[] = [
   'onuw',
   'secret-hitler',
   'avalon',
+  'botc',
   'coup',
   'codenames',
   'cross-clues',

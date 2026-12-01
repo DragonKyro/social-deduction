@@ -14,6 +14,8 @@ export function GameTileArt({ id }: { id: GameId }) {
       return <OnuwTile />;
     case 'avalon':
       return <AvalonTile />;
+    case 'botc':
+      return <BotcTile />;
     case 'secret-hitler':
       return <SecretHitlerTile />;
     case 'coup':
@@ -787,6 +789,64 @@ function CockroachPokerTile() {
       <text x="252" y="40" textAnchor="middle" fontSize="18" fill="#3d1d08" style={{ fontFamily: 'var(--font-rogue)' }} transform="rotate(8 252 40)">
         “It’s a fly!”
       </text>
+    </Scene>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Blood on the Clocktower — gothic Ravenswood Bluff clocktower, blood moon,
+// impaled clock face, and floating Grimoire tokens.
+// ---------------------------------------------------------------------------
+
+function BotcTile() {
+  const id = useSvgIds();
+  return (
+    <Scene
+      ids={id}
+      bg={['#1c0926', '#07040d', '#3b0e28']}
+      defs={
+        <>
+          <radialGradient id={id('bloodMoon')} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#ff8a8a" stopOpacity="0.85" />
+            <stop offset="55%" stopColor="#b81d2a" stopOpacity="0.38" />
+            <stop offset="100%" stopColor="#b81d2a" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id={id('brass')} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#fff0b3" />
+            <stop offset="50%" stopColor="#c79535" />
+            <stop offset="100%" stopColor="#5e400e" />
+          </linearGradient>
+        </>
+      }
+    >
+      {/* Blood moon */}
+      <circle cx="242" cy="54" r="64" fill={id.url('bloodMoon')} className={styles.pulse} />
+      <circle cx="242" cy="54" r="26" fill="#d9383a" opacity="0.9" />
+      {/* Gothic skyline */}
+      <path d="M0 148 L36 122 L62 146 L94 114 L122 146 L204 146 L230 118 L262 146 L288 124 L320 148 V180 H0 Z" fill="#100718" />
+      {/* Clocktower */}
+      <g filter={id.url('shadow')}>
+        <path d="M132 180 V62 L160 14 L188 62 V180 Z" fill="#170b24" stroke={id.url('brass')} strokeWidth="1.6" />
+        <circle cx="160" cy="84" r="20" fill="#f7ebd2" stroke={id.url('brass')} strokeWidth="3" />
+        <circle cx="160" cy="84" r="16" fill="none" stroke="#9b1c1c" strokeWidth="1.2" strokeDasharray="3 3" />
+        {/* Clock hands + blood drip */}
+        <line x1="160" y1="84" x2="160" y2="69" stroke="#1a1026" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="160" y1="84" x2="173" y2="90" stroke="#9b1c1c" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M160 104 C158 118 163 126 160 142" stroke="#e53e3e" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+        <circle cx="160" cy="147" r="2.4" fill="#e53e3e" />
+      </g>
+      {/* Two floating Grimoire tokens (Good & Evil) */}
+      <g filter={id.url('shadow')} className={styles.float}>
+        <circle cx="66" cy="84" r="20" fill="#f5e6c8" stroke={id.url('brass')} strokeWidth="2.2" />
+        <circle cx="66" cy="84" r="16" fill="none" stroke="#2b6cb0" strokeWidth="2" strokeDasharray="4 2" />
+        <path d="M58 84 C62 77 70 77 74 84 C70 91 62 91 58 84 Z" fill="none" stroke="#2b6cb0" strokeWidth="2" />
+        <circle cx="66" cy="84" r="2.5" fill="#2b6cb0" />
+      </g>
+      <g filter={id.url('shadow')} className={styles.float}>
+        <circle cx="256" cy="112" r="20" fill="#f5e6c8" stroke={id.url('brass')} strokeWidth="2.2" />
+        <circle cx="256" cy="112" r="16" fill="none" stroke="#9b1c1c" strokeWidth="2" strokeDasharray="4 2" />
+        <path d="M248 103 L252 110 L256 101 L260 110 L264 103 L262 120 L256 124 L250 120 Z" fill="#9b1c1c" fillOpacity="0.3" stroke="#9b1c1c" strokeWidth="1.8" />
+      </g>
     </Scene>
   );
 }

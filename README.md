@@ -4,7 +4,7 @@ A multi-game social-deduction app, hosted on GitHub Pages. Play on one device (p
 
 **▶ Play:** https://DragonKyro.github.io/social-deduction/
 
-**Games:** One Night Ultimate Werewolf · Secret Hitler · Avalon · Coup · Codenames · Cross Clues · Love Letter · Skull · Liar's Dice · Liar's Poker · Cockroach Poker
+**Games:** One Night Ultimate Werewolf · Secret Hitler · Avalon · Blood on the Clocktower · Coup · Codenames · Cross Clues · Love Letter · Skull · Liar's Dice · Liar's Poker · Cockroach Poker
 
 ## Quickstart
 
@@ -61,10 +61,11 @@ scripts/            # merge-db-rules (safe deploy), smoke-rules (live rules chec
 
 ### Done
 
-- [x] **11 games playable end-to-end**, solo, hot-seat or online. Each has a rules engine, a per-seat redacting `viewFor`, an AI, a themed UI, and a README.
+- [x] **12 games playable end-to-end**, solo, hot-seat or online. Each has a rules engine, a per-seat redacting `viewFor`, an AI, a themed UI, and a README.
   - One Night Ultimate Werewolf: base, Daybreak, bonus roles, artifacts
   - Secret Hitler (5–10 players)
   - Avalon: base roles
+  - Blood on the Clocktower: Trouble Brewing (5–15 players, all 22 characters)
   - Coup: Classic + G54 + Anarchy, 37 characters
   - Codenames, Cross Clues, Love Letter, Skull, Liar's Dice (wild 1s with Perudo conversion, spot-on), Liar's Poker (inverted flushes, dummy-hand last life), Cockroach Poker
 - [x] **Online multiplayer on Firebase RTDB:**

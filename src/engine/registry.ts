@@ -2,6 +2,7 @@ import type { GameId, GameModule } from './types';
 import { onuwModule } from '@/games/onuw';
 import { secretHitlerModule } from '@/games/secret-hitler';
 import { avalonModule } from '@/games/avalon';
+import { botcModule } from '@/games/botc';
 import { coupModule } from '@/games/coup';
 import { codenamesModule } from '@/games/codenames';
 import { crossCluesModule } from '@/games/cross-clues';
@@ -27,6 +28,7 @@ export const GAMES: Record<GameId, GameModule<any, any, any>> = {
   onuw: onuwModule,
   'secret-hitler': secretHitlerModule,
   avalon: avalonModule,
+  botc: botcModule,
   coup: coupModule,
   codenames: codenamesModule,
   'cross-clues': crossCluesModule,
